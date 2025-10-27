@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing-card {
+width: 300px;
+margin: 20px;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: center;
+border-radius: 8px;
+display: inline-block;
+vertical-align: top;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+margin-bottom: 10px;
+color: #333;
+}
+
+.price {
+font-size: 18px;
+color: green;
+margin-bottom: 15px;
+font-weight: bold;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+margin-bottom: 20px;
+text-align: left;
+}
+
+.features li {
+padding: 8px;
+border-bottom: 1px solid #eee;
+position: relative;
+padding-left: 20px;
+}
+
+.features li:before {
+content: "✓";
+color: green;
+font-weight: bold;
+position: absolute;
+left: 0;
+}
+
+.features li:last-child {
+border-bottom: none;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+border-radius: 4px;
+cursor: pointer;
+font-size: 16px;
+width: 100%;
+}
+
+.btn:hover {
+background: darkblue;
+}
+
+.btn:active {
+transform: translateY(1px);
+}
+
+.container {
+text-align: center;
+padding: 20px;
+background-color: #f5f5f5;
+min-height: 100vh;
+}
+
+.premium {
+border: 2px solid gold;
+}
+
+.premium .price {
+color: gold;
+}
+
+.enterprise {
+border: 2px solid purple;
+}
+
+.enterprise .price {
+color: purple;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Nos Plans Tarifaires</h1>
+
+<div id="cards-container">
+<!-- Les cartes seront générées ici par JavaScript -->
+</div>
+</div>
+
+<script>
+class PricingCard {
+constructor(title, price, features, buttonText = "Commencer", className = "") {
+this.title = title;
+this.price = price;
+this.features = features;
+this.buttonText = buttonText;
+this.className = className;
+}
+
+render() {
+const card = document.createElement('div');
+card.className = `pricing-card ${this.className}`;
+card.innerHTML = `
+<h2 class="title">${this.title}</h2>
+<p class="price">${this.price}</p>
+<ul class="features">
+${this.features.map(feature => `<li>${feature}</li>`).join('')}
+</ul>
+<button class="btn">${this.buttonText}</button>
+`;
+
+// Ajouter un gestionnaire d'événements pour le bouton
+const button = card.querySelector('.btn');
+button.addEventListener('click', () => {
+alert(`Vous avez sélectionné le plan: ${this.title}`);
+});
+
+return card;
+}
+}
+
+// Créer les différentes cartes
+const basicCard = new PricingCard(
+"Basic Plan",
+"$9.99 /month",
+["1 GB Storage", "Basic Support", "All Core Features"],
+"Start Trial"
+);
+
+const premiumCard = new PricingCard(
+"Premium Plan",
+"$19.99 /month",
+["10 GB Storage", "Priority Support", "All Core Features", "Advanced Analytics"],
+"Upgrade Now",
+"premium"
+);
+
+const enterpriseCard = new PricingCard(
+"Enterprise Plan",
+"$49.99 /month",
+["Unlimited Storage", "24/7 Support", "All Core Features", "Advanced Analytics", "Custom Integrations", "Dedicated Manager"],
+"Contact Sales",
+"enterprise"
+);
+
+// Ajouter les cartes au conteneur
+const container = document.getElementById('cards-container');
+container.appendChild(basicCard.render());
+container.appendChild(premiumCard.render());
+container.appendChild(enterpriseCard.render());
+</script>
+
+</body>
+</html>
